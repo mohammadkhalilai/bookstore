@@ -7,7 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    // Check if token exists in localStorage
+    
     const token = localStorage.getItem("token");
     const email = localStorage.getItem("email");
     const role = localStorage.getItem("role");

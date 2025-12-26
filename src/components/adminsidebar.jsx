@@ -14,7 +14,6 @@ const AdminSidebar = () => {
       links: [
         { name: "Add Book", path: "/admin/add", icon: <FaPlus /> },
         { name: "Manage Books", path: "/admin/manage", icon: <FaList /> },
-        { name: "Manage Featured", path: "/admin/featured", icon: <FaStar /> },
       ],
     },
     {
@@ -26,13 +25,13 @@ const AdminSidebar = () => {
   return (
     <div className="w-64 bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white min-h-screen fixed shadow-2xl">
       
-      {/* Header */}
+      
       <div className="p-6 text-2xl font-extrabold tracking-wider border-b border-gray-700 mb-6 flex items-center justify-center">
         <FaBook className="mr-2 text-blue-400" />
         Admin Panel
       </div>
 
-      {/* Sections */}
+      
       <div className="px-2">
         {sections.map((section, idx) => (
           <div key={idx} className="mb-6">
@@ -63,7 +62,7 @@ const AdminSidebar = () => {
         ))}
       </div>
 
-      {/* Footer */}
+      
       <div className="absolute bottom-6 w-full text-center text-gray-500 text-sm">
         &copy; 2025 BookStore Admin
       </div>

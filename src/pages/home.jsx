@@ -1,37 +1,6 @@
-import { useEffect, useState } from "react";
-import axios from "axios"; 
-import BookCard from "../components/bookCard";
 import { motion } from "framer-motion";
 
 const Home = () => {
-  const [featuredBooks, setFeaturedBooks] = useState([]);
-  const [latestBooks, setLatestBooks] = useState([]);
-
-  useEffect(() => {
-    const fetchFeatured = async () => {
-      try {
-        const { data } = await axios.get("http://localhost:5000/books/featured");
-        setFeaturedBooks(Array.isArray(data) ? data : []);
-      } catch (err) {
-        console.error(err);
-        setFeaturedBooks([]);
-      }
-    };
-
-    const fetchLatest = async () => {
-      try {
-        const { data } = await axios.get("http://localhost:5000/books/latest");
-        setLatestBooks(Array.isArray(data) ? data : []);
-      } catch (err) {
-        console.error(err);
-        setLatestBooks([]);
-      }
-    };
-
-    fetchFeatured();
-    fetchLatest();
-  }, []);
-
   const fadeUp = {
     hidden: { opacity: 0, y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
@@ -45,7 +14,7 @@ const Home = () => {
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-100 via-gray-200 to-gray-300 overflow-hidden">
 
-      {/* Hero Section */}
+      
       <motion.section
         className="bg-gradient-to-r from-blue-700 via-teal-600 to-cyan-500 text-white py-28"
         initial="hidden"
@@ -58,22 +27,23 @@ const Home = () => {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0, transition: { duration: 1 } }}
           >
-            <h1 className="text-5xl md:text-6xl font-extrabold mb-6 animate-gradient-text">
+            <h1 className="text-5xl md:text-6xl font-extrabold mb-6">
               Welcome to BookStore
             </h1>
             <p className="text-lg md:text-2xl mb-8">
               Discover thousands of books and start your next adventure!
             </p>
+
             <div className="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
               <a
                 href="/books"
-                className="bg-gradient-to-r from-blue-400 via-teal-300 to-cyan-400 text-gray-900 px-6 py-3 rounded-md font-semibold hover:scale-110 transition-transform shadow-lg hover:shadow-cyan-300/50"
+                className="bg-gradient-to-r from-blue-400 via-teal-300 to-cyan-400 text-gray-900 px-6 py-3 rounded-md font-semibold hover:scale-110 transition-transform shadow-lg"
               >
                 Browse Books
               </a>
               <a
                 href="/contact"
-                className="border-2 border-white px-6 py-3 rounded-md font-semibold hover:bg-white hover:text-gray-900 transition-colors shadow hover:shadow-white/50"
+                className="border-2 border-white px-6 py-3 rounded-md font-semibold hover:bg-white hover:text-gray-900 transition-colors"
               >
                 Contact Us
               </a>
@@ -88,13 +58,12 @@ const Home = () => {
             <img
               src="https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=700&q=80"
               alt="Books"
-              className="rounded-3xl shadow-2xl w-full md:w-4/5 transform hover:scale-105 transition-transform"
+              className="rounded-3xl shadow-2xl w-full md:w-4/5 hover:scale-105 transition-transform"
             />
           </motion.div>
         </div>
       </motion.section>
 
-      {/* Why Choose Section */}
       <motion.section
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"
         initial="hidden"
@@ -107,31 +76,36 @@ const Home = () => {
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {["Curated Collections", "Fast Delivery", "Community Reviews"].map(
-            (title, idx) => (
-              <motion.div
-                key={idx}
-                className="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl hover:scale-105 transition-transform"
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.2 }}
-              >
-                <h3 className="text-xl font-bold mb-2">{title}</h3>
-                <p className="text-gray-600">
-                  {title === "Curated Collections"
-                    ? "Hand-picked books from every genre to ensure quality and variety."
-                    : title === "Fast Delivery"
-                    ? "Get your books delivered quickly to your doorstep anywhere in Lebanon."
-                    : "Read real reviews and join discussions with fellow book lovers."}
-                </p>
-              </motion.div>
-            )
-          )}
+          {[
+            {
+              title: "Curated Collections",
+              desc: "Hand-picked books from every genre to ensure quality and variety.",
+            },
+            {
+              title: "Fast Delivery",
+              desc: "Get your books delivered quickly anywhere in Lebanon.",
+            },
+            {
+              title: "Community Reviews",
+              desc: "Read real reviews and recommendations from readers.",
+            },
+          ].map((item, idx) => (
+            <motion.div
+              key={idx}
+              className="bg-white rounded-3xl shadow-xl p-8 text-center hover:shadow-2xl hover:scale-105 transition-transform"
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.2 }}
+            >
+              <h3 className="text-xl font-bold mb-2">{item.title}</h3>
+              <p className="text-gray-600">{item.desc}</p>
+            </motion.div>
+          ))}
         </div>
       </motion.section>
 
-      {/* Featured Section */}
+      {/* ================= CATEGORIES ================= */}
       <motion.section
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"
         initial="hidden"
@@ -140,42 +114,32 @@ const Home = () => {
         variants={fadeUp}
       >
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12 text-center">
-          Featured Books
+          Explore Categories
         </h2>
 
-        {featuredBooks.length === 0 ? (
-          <p className="text-center text-gray-500 text-xl italic">
-            No featured books yet. Please check back later!
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-            {featuredBooks.map((book, idx) => (
-              <motion.div
-                key={book.book_id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <BookCard
-                  id={book.book_id}
-                  title={book.title}
-                  author={book.author}
-                  price={book.price}
-                  image={
-                    book.image
-                      ? `http://localhost:5000${book.image}`
-                      : "https://via.placeholder.com/200x300?text=No+Image"
-                  }
-                  link={`/books/${book.book_id}`} // optional: link to book details
-                />
-              </motion.div>
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+          {[
+            "Fiction",
+            "Science",
+            "Technology",
+            "History",
+            "Business",
+            "Self-Help",
+            "Fantasy",
+            "AI & Data",
+          ].map((category, idx) => (
+            <motion.div
+              key={idx}
+              whileHover={{ scale: 1.1 }}
+              className="bg-gradient-to-r from-blue-500 via-teal-500 to-cyan-400 text-white rounded-3xl p-8 text-center font-bold shadow-xl cursor-pointer"
+            >
+              {category}
+            </motion.div>
+          ))}
+        </div>
       </motion.section>
 
-      {/* Latest Arrivals */}
+      {/* ================= POPULAR GENRES ================= */}
       <motion.section
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"
         initial="hidden"
@@ -184,42 +148,40 @@ const Home = () => {
         variants={fadeUp}
       >
         <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-12 text-center">
-          Latest Arrivals
+          Popular Genres
         </h2>
 
-        {latestBooks.length === 0 ? (
-          <p className="text-center text-gray-500 text-xl italic">
-            No new books yet. Stay tuned for the latest arrivals!
-          </p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-            {latestBooks.map((book, idx) => (
-              <motion.div
-                key={book.book_id}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <BookCard
-                  id={book.book_id}
-                  title={book.title}
-                  author={book.author}
-                  price={book.price}
-                  image={
-                    book.image
-                      ? `http://localhost:5000${book.image}`
-                      : "https://via.placeholder.com/150"
-                  }
-                  link={`/books/${book.book_id}`} // optional
-                />
-              </motion.div>
-            ))}
-          </div>
-        )}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              title: "Technology & AI",
+              desc: "Explore the future of programming, data, and artificial intelligence.",
+            },
+            {
+              title: "Personal Growth",
+              desc: "Books that help improve mindset, productivity, and lifestyle.",
+            },
+            {
+              title: "Stories & Fiction",
+              desc: "Immerse yourself in novels, adventures, and creative worlds.",
+            },
+          ].map((genre, idx) => (
+            <motion.div
+              key={idx}
+              className="bg-white rounded-3xl shadow-xl p-8 hover:shadow-2xl hover:-translate-y-2 transition-all"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.2 }}
+            >
+              <h3 className="text-xl font-bold mb-3">{genre.title}</h3>
+              <p className="text-gray-600">{genre.desc}</p>
+            </motion.div>
+          ))}
+        </div>
       </motion.section>
 
-      {/* Newsletter */}
+      {/* ================= NEWSLETTER ================= */}
       <motion.section
         className="bg-gradient-to-r from-blue-700 via-teal-600 to-cyan-500 text-white py-16 rounded-3xl mx-4 md:mx-8 my-16 shadow-xl"
         initial={{ opacity: 0, scale: 0.95 }}
@@ -234,13 +196,14 @@ const Home = () => {
           <p className="text-lg md:text-xl mb-6">
             Sign up for our newsletter to get the latest books, offers, and events.
           </p>
+
           <div className="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto">
             <input
               type="email"
               placeholder="Enter your email"
               className="px-5 py-3 rounded-md w-full sm:flex-1 text-gray-800 focus:outline-none"
             />
-            <button className="bg-yellow-400 px-6 py-3 rounded-md font-semibold hover:scale-105 transition-transform shadow-lg hover:shadow-yellow-300/50">
+            <button className="bg-yellow-400 px-6 py-3 rounded-md font-semibold hover:scale-105 transition-transform shadow-lg">
               Subscribe
             </button>
           </div>

@@ -3,11 +3,9 @@ import { useEffect, useState } from "react";
 import { Routes, Route, Link } from "react-router-dom";
 import { FaTrash, FaBook, FaPlus, FaStar, FaUsers } from "react-icons/fa";
 import axios from "axios";
-
 import AdminSidebar from "../../components/adminsidebar";
 import AddBook from "./addbooks";
 import ManageBooks from "./managebooks";
-import ManageFeatured from "./managefeatured";
 import ManageUsers from "./manageusers";
 
 const AdminPanel = () => {
@@ -45,24 +43,10 @@ const AdminPanel = () => {
     }
   };
 
-  const fetchFeatured = async () => {
-    try {
-      const res = await axios.get("http://localhost:5000/books/featured");
-      setFeaturedBooks(
-        res.data.map((b) => ({
-          ...b,
-          book_id: b.book_id || b.id,
-        }))
-      );
-    } catch (err) {
-      console.error(err);
-    }
-  };
 
   useEffect(() => {
     fetchBooks();
     fetchUsers();
-    fetchFeatured();
   }, []);
 
   const handleDelete = async (book_id) => {
@@ -93,7 +77,6 @@ const AdminPanel = () => {
         <Routes>
           <Route path="add" element={<AddBook onNewBook={handleAddBook} />} />
           <Route path="manage" element={<ManageBooks />} />
-          <Route path="featured" element={<ManageFeatured />} />
           <Route path="users" element={<ManageUsers />} />
 
           <Route

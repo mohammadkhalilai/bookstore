@@ -1,5 +1,5 @@
 import { AuthProvider } from "./context/authContext";
-import { CartProvider } from "./context/CartContext"; // Ensure correct casing
+import { CartProvider } from "./context/cartcontext"
 import { Route, Routes, useLocation, Navigate } from "react-router-dom";
 
 import "./App.css";
